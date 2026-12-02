@@ -396,8 +396,13 @@
         {% endif %}
     </div>
 
-    <p>© {% now "Y" %} {{ profile.name|default:"Portfolio" }}</p>
-    <p class="tracking-[0.2em]">VISITORS {{ hit_count }}</p>
+    <p class="text-center md:text-right">
+    © {% now "Y" %} {{ profile.name|default:"Portfolio" }}
+</p>
+
+<p class="tracking-[0.2em] text-center md:text-right">
+    VISITORS {{ hit_count }}
+</p>
 </div>
 
     </div>
