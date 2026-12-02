@@ -1,0 +1,30 @@
+
+/* Footer responsive links */
+.footer-social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px 18px;
+}
+
+.footer-social-links a {
+    display: inline-block;
+    text-decoration: none;
+    margin: 0;
+    padding: 5px 0;
+    white-space: nowrap;
+}
+
+@media (max-width: 576px) {
+    .footer-social-links {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+        text-align: center;
+    }
+
+    .footer-social-links a {
+        font-size: 14px;
+    }
+}
