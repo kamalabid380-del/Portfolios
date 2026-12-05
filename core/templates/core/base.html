@@ -1,7 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,7 +12,6 @@
     based in {{ profile.location|default:"Lahore" }}. Shopify stores and social media marketing."{% endblock %}">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
-
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
   <meta property="og:site_name" content="{{ profile.name|default:'Portfolio' }}">
   <meta property="og:title"
@@ -25,10 +23,8 @@
   <meta property="og:image:alt" content="{{ profile.name|default:'Abid Kamal' }} — Shopify Developer and Social Media Marketing Expert">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/abid-kamal-logo.jpg' %}">
-
   <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
   <link rel="apple-touch-icon" href="{% static 'img/favicon-180.png' %}">
-
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
@@ -40,34 +36,27 @@
     .zoom-box {
       overflow: hidden
     }
-
     .zoom-box img {
       transition: transform .8s ease
     }
-
     .zoom-box:hover img {
       transform: scale(1.06)
     }
-
     @media (prefers-reduced-motion: no-preference) {
       html {
         scroll-behavior: smooth;
       }
-
       .page-enter {
         animation: pageIn .5s ease both;
       }
-
       @keyframes pageIn {
         from {
           opacity: 0
         }
-
         to {
           opacity: 1
         }
       }
-
       html.js [data-reveal] {
         opacity: 0;
         transform: translateY(26px);
@@ -90,11 +79,9 @@
           transform: translateX(36px);
         }
       }
-
       .link-underline {
         position: relative;
       }
-
       .link-underline::after {
         content: "";
         position: absolute;
@@ -107,7 +94,6 @@
         transform-origin: right;
         transition: transform .35s ease;
       }
-
       .link-underline:hover::after,
       .link-underline:focus-visible::after {
         transform: scaleX(1);
@@ -121,52 +107,44 @@
       .card-lift:hover {
         transform: translateY(-6px);
       }
-
       .card-lift:hover .zoom-box img,
       .group:hover .zoom-box img {
         transform: scale(1.05);
       }
-
       .card-lift h3 a,
       .group h2 a {
         transition: color .3s ease;
       }
-
       .card-lift:hover h3 a,
       .group:hover h2 a {
         color: #6b7280;
       }
-      h2#work-title {
+h2#work-title {
     display: none;
-}
+    }
       .skill-tag {
         transition: background-color .3s ease, color .3s ease,
           border-color .3s ease, transform .3s ease;
       }
-
       .skill-tag:hover {
         background: #111827;
         border-color: #111827;
         color: #fff;
         transform: translateY(-2px);
       }
-
       .arrow-move span {
         display: inline-block;
         transition: transform .3s ease;
       }
-
       .arrow-move:hover span {
         transform: translateX(5px);
       }
-
       .btn-fill {
         position: relative;
         overflow: hidden;
         z-index: 0;
         transition: color .35s ease;
       }
-
       .btn-fill::before {
         content: "";
         position: absolute;
@@ -177,11 +155,9 @@
         transform-origin: left;
         transition: transform .4s cubic-bezier(.2, .6, .2, 1);
       }
-
       .sm\:text-xl {
         font-size: 14px !important;
       }
-
       .btn-fill:hover {
         color: #fff;
       }
@@ -190,8 +166,6 @@
         transform: scaleX(1);
       }
     }
-/* PRELOADER */
-
 /* PRELOADER */
 #site-preloader {
   position: fixed;
@@ -206,14 +180,12 @@
   flex-direction: column;
   transition: opacity .5s ease, visibility .5s ease;
 }
-
 #site-preloader img {
   width: 180px;
   max-width: 65%;
   height: auto;
   margin-bottom: 30px;
 }
-
 #site-preloader .loader {
   position: relative;
   display: inline-block;
@@ -224,7 +196,6 @@
   perspective: 1000px;
   border-radius: 50%;
 }
-
 #site-preloader .loader::before,
 #site-preloader .loader::after {
   content: '';
@@ -236,26 +207,22 @@
   transform: rotateX(70deg);
   animation: spin 1s linear infinite;
 }
-
 #site-preloader .loader::after {
   color: #ff3d00;
   transform: rotateY(70deg);
   animation-delay: .4s;
 }
-
 #site-preloader p {
   margin-top: 20px;
   font-size: 11px;
   letter-spacing: 3px;
   color: #6b7280;
 }
-
 #site-preloader.hide-preloader {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
 }
-
 @keyframes spin {
   0%, 100% { box-shadow: .2em 0 0 0 currentcolor; }
   12% { box-shadow: .2em .2em 0 0 currentcolor; }
@@ -266,36 +233,27 @@
   75% { box-shadow: 0 -.2em 0 0 currentcolor; }
   87% { box-shadow: .2em -.2em 0 0 currentcolor; }
 }
-
 @media (prefers-reduced-motion: reduce) {
   #site-preloader .loader::before,
   #site-preloader .loader::after {
     animation: none;
   }
 }
-
   </style>
   <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
   <script>document.documentElement.className += ' js';</script>
   {% block head %}{% endblock %}
 </head>
-
 <body class="bg-white text-gray-900 page-enter">
    <div id="site-preloader" role="status" aria-label="Loading website">
-
     <img
       src="{% static 'img/abid-kamal-logo.gif' %}"
       alt="Abid Kamal Logo"
     >
-
     <span class="loader"></span>
-
     <p>LOADING...</p>
-
   </div>
-
   <header class="border-b border-gray-200">
-
     <a class="logo" href="{% url 'home' %}" aria-label="{{ profile.name|default:'Abid Kamal' }} — home">
       <img src="{% static 'img/abid-kamal-logo.jpg' %}" alt="{{ profile.name|default:'Abid Kamal' }} — Shopify Developer and Social Media Marketing Expert" width="2158" height="729">
     </a>
@@ -313,13 +271,11 @@
       </ul>
     </nav>
   </header>
-
   <script>
     (function () {
       var head = document.querySelector('header');
       var btn = head.querySelector('.nav-toggle');
       var nav = head.querySelector('.primary-nav');
-
       function close() {
         head.classList.remove('nav-open');
         btn.setAttribute('aria-expanded', 'false');
@@ -343,7 +299,6 @@
   <main>
     {% block content %}{% endblock %}
   </main>
-
   <footer class="border-t border-gray-200">
     <div
       class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 flex flex-col md:flex-row md:justify-between gap-8 md:gap-6" data-reveal>
@@ -371,27 +326,21 @@
         {% if profile and profile.github %}
         <a href="{{ profile.github }}" rel="noopener" target="_blank" class="underline">GitHub</a>
         {% endif %}
-
         {% if profile and profile.linkedin %}
         <a href="{{ profile.linkedin }}" rel="noopener" target="_blank" class="underline">LinkedIn</a>
         {% endif %}
-
         {% if profile and profile.facebook %}
         <a href="{{ profile.facebook }}" rel="noopener" target="_blank" class="underline">Facebook</a>
         {% endif %}
-
         {% if profile and profile.youtube %}
         <a href="{{ profile.youtube }}" rel="noopener" target="_blank" class="underline">YouTube</a>
         {% endif %}
-
         {% if profile and profile.instagram %}
         <a href="{{ profile.instagram }}" rel="noopener" target="_blank" class="underline">Instagram</a>
         {% endif %}
-
         {% if profile and profile.pinterest %}
         <a href="{{ profile.pinterest }}" rel="noopener" target="_blank" class="underline">Pinterest</a>
         {% endif %}
-
         {% if profile and profile.twitter %}
         <a href="{{ profile.twitter }}" rel="noopener" target="_blank" class="underline">Twitter</a>
         {% endif %}
@@ -465,24 +414,18 @@
       els.forEach(function (el) { io.observe(el); });
     })();
   </script>
-
-
 <script>
 (function () {
   var loader = document.getElementById('site-preloader');
   if (!loader) return;
-
   function hideLoader() {
     loader.classList.add('hide-preloader');
   }
-
   window.addEventListener('load', function () {
     setTimeout(hideLoader, 5000);
   }, { once: true });
-
 })();
 </script>
-
 </body>
 
 </html>
