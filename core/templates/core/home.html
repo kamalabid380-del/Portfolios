@@ -8,22 +8,32 @@
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "{{ profile.name|escapejs }}",
-    "jobTitle": "{{ profile.role|escapejs }}",
-    "description": "{{ profile.bio|truncatechars:200|escapejs }}",
-    "url": "{{ request.scheme }}://{{ request.get_host }}{% url 'home' %}",
-    "email": "mailto:{{ profile.email|escapejs }}",
-    {% if profile.whatsapp %}"telephone": "{{ profile.whatsapp|escapejs }}",{% endif %}
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "{{ profile.location|escapejs }}"
-    },
-    {% if profile.social_urls %}"sameAs": [
-      {% for u in profile.social_urls %}"{{ u|escapejs }}"{% if not forloop.last %}, {% endif %}{% endfor %}
-    ],{% endif %}
-    "knowsAbout": [{% for s in skills %}"{{ s.name|escapejs }}"{% if not forloop.last %}, {% endif %}{% endfor %}]
-  }
+  "@type": "Person",
+  "name": "{{ profile.name|escapejs }}",
+  "jobTitle": "{{ profile.role|escapejs }}",
+  "description": "{{ profile.bio|truncatechars:200|escapejs }}",
+  "url": "{{ request.scheme }}://{{ request.get_host }}{% url 'home' %}",
+  "email": "mailto:{{ profile.email|escapejs }}",
+  {% if profile.whatsapp %}
+  "telephone": "{{ profile.whatsapp|escapejs }}",
+  {% endif %}
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "{{ profile.location|escapejs }}"
+  },
+  {% if profile.social_urls %}
+  "sameAs": [
+    {% for u in profile.social_urls %}
+      "{{ u|escapejs }}"{% if not forloop.last %},{% endif %}
+    {% endfor %}
+  ],
+  {% endif %}
+  "knowsAbout": [
+    {% for s in skills %}
+      "{{ s.name|escapejs }}"{% if not forloop.last %},{% endif %}
+    {% endfor %}
+  ]
+}
   </script>
 {% endif %}
 {% endblock %}
