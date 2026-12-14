@@ -1,67 +1,280 @@
+
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="google-site-verification" content="H9_9WwTa6xOdgi-EMaXprSaMa6hY46X_DjUQS0MmquA" />
-  <title>{% block title %}{{ profile.name|default:"Portfolio" }} — Shopify Developer &amp; Social Media Marketing Expert{% endblock %}
-  </title>
-  <meta name="description" content="{% block description %}{{ profile.role|default:"Shopify Developer and Social Media Marketing Expert" }}
-    based in {{ profile.location|default:"Lahore" }}. Shopify stores and social media marketing."{% endblock %}">
+  <meta name="theme-color" content="#080b16">
+  <meta name="google-site-verification" content="H9_9WwTa6xOdgi-EMaXprSaMa6hY46X_DjUQS0MmquA">
+
+  <title>{% block title %}{{ profile.name|default:"Portfolio" }} — Shopify Developer &amp; Social Media Marketing Expert{% endblock %}</title>
+
+  <meta name="description" content="{% block description %}{{ profile.role|default:'Shopify Developer and Social Media Marketing Expert' }} based in {{ profile.location|default:'Lahore' }}. Shopify stores and social media marketing.{% endblock %}">
   <meta name="robots" content="index, follow, max-image-preview:large">
+
   <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
   <meta property="og:site_name" content="{{ profile.name|default:'Portfolio' }}">
-  <meta property="og:title"
-    content="{% block og_title %}{{ profile.name|default:'Portfolio' }} — Shopify Developer &amp; Social Media Marketing Expert{% endblock %}">
-  <meta property="og:description"
-    content="{% block og_description %}Shopify development and social media marketing for businesses that want to grow online.{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ profile.name|default:'Portfolio' }} — Shopify Developer &amp; Social Media Marketing Expert{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Shopify development and social media marketing for businesses that want to grow online.{% endblock %}">
   <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
-  {% block og_image %}<meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/abid-kamal-logo.jpg' %}">{% endblock %}
+
+  {% block og_image %}
+  <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/abid-kamal-logo.jpg' %}">
+  {% endblock %}
+
   <meta property="og:image:alt" content="{{ profile.name|default:'Abid Kamal' }} — Shopify Developer and Social Media Marketing Expert">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/abid-kamal-logo.jpg' %}">
+
   <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
   <link rel="apple-touch-icon" href="{% static 'img/favicon-180.png' %}">
   <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+
   <script src="https://cdn.tailwindcss.com"></script>
+
   <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b16;
+      --surface: #101629;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #8b5cf6;
+      --accent-blue: #38bdf8;
+      --border: rgba(148, 163, 184, .16);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+    }
+
     body {
+      margin: 0;
       font-family: Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
     }
 
+    a {
+      transition: color .3s ease;
+    }
 
+    img {
+      max-width: 100%;
+    }
+
+    /* HEADER */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      width: 100%;
+      background: rgba(8, 11, 22, .92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      min-height: 82px;
+      margin: auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .logo img {
+      display: block;
+      width: 180px;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .primary-nav ul {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 30px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .primary-nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      transition: color .3s ease;
+    }
+
+    .primary-nav a:hover,
+    .primary-nav a:focus-visible {
+      color: #a78bfa;
+    }
+
+    .nav-toggle {
+      display: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      width: 42px;
+      height: 42px;
+      padding: 10px;
+      cursor: pointer;
+    }
+
+    .nav-toggle > span:not(.sr-only) {
+      display: block;
+      height: 2px;
+      width: 20px;
+      margin: 4px auto;
+      background: white;
+      transition: transform .3s ease, opacity .3s ease;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      background: #080b16;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-heading {
+      color: #f8fafc;
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: .12em;
+    }
+
+    .site-footer a {
+      color: #94a3b8;
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      color: #a78bfa;
+    }
+
+    /* GENERAL */
     .zoom-box {
-      overflow: hidden
+      overflow: hidden;
     }
+
     .zoom-box img {
-      transition: transform .8s ease
+      transition: transform .8s ease;
     }
+
     .zoom-box:hover img {
-      transform: scale(1.06)
+      transform: scale(1.06);
     }
+
+    .link-underline {
+      position: relative;
+    }
+
+    .link-underline::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 100%;
+      height: 1px;
+      background: currentColor;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform .35s ease;
+    }
+
+    .link-underline:hover::after,
+    .link-underline:focus-visible::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
+
+    .card-lift {
+      transition: transform .45s ease;
+    }
+
+    .card-lift:hover {
+      transform: translateY(-6px);
+    }
+
+    .skill-tag {
+      transition: background-color .3s ease, color .3s ease,
+        border-color .3s ease, transform .3s ease;
+    }
+
+    .skill-tag:hover {
+      background: #8b5cf6;
+      border-color: #8b5cf6;
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    .arrow-move span {
+      display: inline-block;
+      transition: transform .3s ease;
+    }
+
+    .arrow-move:hover span {
+      transform: translateX(5px);
+    }
+
+    .btn-fill {
+      position: relative;
+      overflow: hidden;
+      z-index: 0;
+      transition: color .35s ease;
+    }
+
+    .btn-fill::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: #8b5cf6;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s ease;
+    }
+
+    .btn-fill:hover {
+      color: white;
+    }
+
+    .btn-fill:hover::before {
+      transform: scaleX(1);
+    }
+
+    /* REVEAL ANIMATIONS */
     @media (prefers-reduced-motion: no-preference) {
-      html {
-        scroll-behavior: smooth;
-      }
       .page-enter {
         animation: pageIn .5s ease both;
       }
+
       @keyframes pageIn {
-        from {
-          opacity: 0
-        }
-        to {
-          opacity: 1
-        }
+        from { opacity: 0; }
+        to { opacity: 1; }
       }
+
       html.js [data-reveal] {
         opacity: 0;
         transform: translateY(26px);
-        transition: opacity .8s cubic-bezier(.2, .6, .2, 1),
-          transform .8s cubic-bezier(.2, .6, .2, 1);
+        transition: opacity .8s ease, transform .8s ease;
         transition-delay: var(--d, 0ms);
       }
 
@@ -79,289 +292,325 @@
           transform: translateX(36px);
         }
       }
-      .link-underline {
-        position: relative;
+    }
+
+    /* PRELOADER */
+    #site-preloader {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100vh;
+      z-index: 999999;
+      background: #080b16;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      transition: opacity .5s ease, visibility .5s ease;
+    }
+
+    #site-preloader img {
+      width: 180px;
+      max-width: 65%;
+      height: auto;
+      margin-bottom: 30px;
+    }
+
+    #site-preloader .loader {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 48px;
+      color: #a78bfa;
+      transform: rotateZ(45deg);
+      perspective: 1000px;
+      border-radius: 50%;
+    }
+
+    #site-preloader .loader::before,
+    #site-preloader .loader::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      transform: rotateX(70deg);
+      animation: spin 1s linear infinite;
+    }
+
+    #site-preloader .loader::after {
+      color: #38bdf8;
+      transform: rotateY(70deg);
+      animation-delay: .4s;
+    }
+
+    #site-preloader p {
+      margin-top: 20px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: #94a3b8;
+    }
+
+    #site-preloader.hide-preloader {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    @keyframes spin {
+      0%, 100% { box-shadow: .2em 0 0 0 currentcolor; }
+      12% { box-shadow: .2em .2em 0 0 currentcolor; }
+      25% { box-shadow: 0 .2em 0 0 currentcolor; }
+      37% { box-shadow: -.2em .2em 0 0 currentcolor; }
+      50% { box-shadow: -.2em 0 0 0 currentcolor; }
+      62% { box-shadow: -.2em -.2em 0 0 currentcolor; }
+      75% { box-shadow: 0 -.2em 0 0 currentcolor; }
+      87% { box-shadow: .2em -.2em 0 0 currentcolor; }
+    }
+
+    /* BACK TO TOP */
+    #back-to-top {
+      background: #151d33;
+      border-color: rgba(148, 163, 184, .3);
+      color: white;
+    }
+
+    #back-to-top:hover {
+      background: #8b5cf6;
+      color: white;
+    }
+
+    @media (max-width: 767px) {
+      .header-inner {
+        min-height: 72px;
+        padding: 10px 18px;
       }
-      .link-underline::after {
-        content: "";
+
+      .logo img {
+        width: 150px;
+      }
+
+      .nav-toggle {
+        display: block;
+      }
+
+      .primary-nav {
+        display: none;
         position: absolute;
+        top: 100%;
         left: 0;
-        bottom: -3px;
         width: 100%;
-        height: 1px;
-        background: currentColor;
-        transform: scaleX(0);
-        transform-origin: right;
-        transition: transform .35s ease;
-      }
-      .link-underline:hover::after,
-      .link-underline:focus-visible::after {
-        transform: scaleX(1);
-        transform-origin: left;
+        background: #101629;
+        border-bottom: 1px solid var(--border);
+        padding: 12px 20px 22px;
       }
 
-      .card-lift {
-        transition: transform .45s cubic-bezier(.2, .6, .2, 1);
+      .site-header.nav-open .primary-nav {
+        display: block;
       }
 
-      .card-lift:hover {
-        transform: translateY(-6px);
-      }
-      .card-lift:hover .zoom-box img,
-      .group:hover .zoom-box img {
-        transform: scale(1.05);
-      }
-      .card-lift h3 a,
-      .group h2 a {
-        transition: color .3s ease;
-      }
-      .card-lift:hover h3 a,
-      .group:hover h2 a {
-        color: #6b7280;
-      }
-h2#work-title {
-    display: none;
-    }
-      .skill-tag {
-        transition: background-color .3s ease, color .3s ease,
-          border-color .3s ease, transform .3s ease;
-      }
-      .skill-tag:hover {
-        background: #111827;
-        border-color: #111827;
-        color: #fff;
-        transform: translateY(-2px);
-      }
-      .arrow-move span {
-        display: inline-block;
-        transition: transform .3s ease;
-      }
-      .arrow-move:hover span {
-        transform: translateX(5px);
-      }
-      .btn-fill {
-        position: relative;
-        overflow: hidden;
-        z-index: 0;
-        transition: color .35s ease;
-      }
-      .btn-fill::before {
-        content: "";
-        position: absolute;
-        inset: 0;
-        z-index: -1;
-        background: #111827;
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform .4s cubic-bezier(.2, .6, .2, 1);
-      }
-      .sm\:text-xl {
-        font-size: 14px !important;
-      }
-      .btn-fill:hover {
-        color: #fff;
+      .primary-nav ul {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
       }
 
-      .btn-fill:hover::before {
-        transform: scaleX(1);
+      .primary-nav li {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .primary-nav li:last-child {
+        border-bottom: 0;
+      }
+
+      .primary-nav a {
+        display: block;
+        padding: 14px 4px;
       }
     }
-/* PRELOADER */
-#site-preloader {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100vh;
-  z-index: 999999;
-  background: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-direction: column;
-  transition: opacity .5s ease, visibility .5s ease;
-}
-#site-preloader img {
-  width: 180px;
-  max-width: 65%;
-  height: auto;
-  margin-bottom: 30px;
-}
-#site-preloader .loader {
-  position: relative;
-  display: inline-block;
-  width: 48px;
-  height: 48px;
-  color: #111827;
-  transform: rotateZ(45deg);
-  perspective: 1000px;
-  border-radius: 50%;
-}
-#site-preloader .loader::before,
-#site-preloader .loader::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border-radius: 50%;
-  transform: rotateX(70deg);
-  animation: spin 1s linear infinite;
-}
-#site-preloader .loader::after {
-  color: #ff3d00;
-  transform: rotateY(70deg);
-  animation-delay: .4s;
-}
-#site-preloader p {
-  margin-top: 20px;
-  font-size: 11px;
-  letter-spacing: 3px;
-  color: #6b7280;
-}
-#site-preloader.hide-preloader {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-@keyframes spin {
-  0%, 100% { box-shadow: .2em 0 0 0 currentcolor; }
-  12% { box-shadow: .2em .2em 0 0 currentcolor; }
-  25% { box-shadow: 0 .2em 0 0 currentcolor; }
-  37% { box-shadow: -.2em .2em 0 0 currentcolor; }
-  50% { box-shadow: -.2em 0 0 0 currentcolor; }
-  62% { box-shadow: -.2em -.2em 0 0 currentcolor; }
-  75% { box-shadow: 0 -.2em 0 0 currentcolor; }
-  87% { box-shadow: .2em -.2em 0 0 currentcolor; }
-}
-@media (prefers-reduced-motion: reduce) {
-  #site-preloader .loader::before,
-  #site-preloader .loader::after {
-    animation: none;
-  }
-}
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      #site-preloader .loader::before,
+      #site-preloader .loader::after {
+        animation: none;
+      }
+    }
   </style>
+
   <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
   <script>document.documentElement.className += ' js';</script>
   {% block head %}{% endblock %}
 </head>
-<body class="bg-white text-gray-900 page-enter">
-   <div id="site-preloader" role="status" aria-label="Loading website">
-    <img
-      src="{% static 'img/abid-kamal-logo.gif' %}"
-      alt="Abid Kamal Logo"
-    >
+
+<body class="page-enter">
+
+  <!-- PRELOADER -->
+  <div id="site-preloader" role="status" aria-label="Loading website">
+    <img src="{% static 'img/abid-kamal-logo.gif' %}" alt="Abid Kamal Logo">
     <span class="loader"></span>
     <p>LOADING...</p>
   </div>
-  <header class="border-b border-gray-200">
-    <a class="logo" href="{% url 'home' %}" aria-label="{{ profile.name|default:'Abid Kamal' }} — home">
-      <img src="{% static 'img/abid-kamal-logo.jpg' %}" alt="{{ profile.name|default:'Abid Kamal' }} — Shopify Developer and Social Media Marketing Expert" width="2158" height="729">
-    </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav">
-      <span></span><span></span><span></span>
-      <span class="sr-only">Menu</span>
-    </button>
-    <nav id="primary-nav" class="primary-nav">
-      <ul>
-        {% for nav in header_navs %}
-        <li><a href="{{ nav.url }}">{{ nav.title }}</a></li>
-        {% empty %}
-        <!-- Admin me koi menu nahi hai -->
-        {% endfor %}
-      </ul>
-    </nav>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-inner">
+
+      <a class="logo" href="{% url 'home' %}" aria-label="{{ profile.name|default:'Abid Kamal' }} — home">
+        <img
+          src="{% static 'img/abid-kamal-logo.jpg' %}"
+          alt="{{ profile.name|default:'Abid Kamal' }} — Shopify Developer and Social Media Marketing Expert"
+          width="2158"
+          height="729">
+      </a>
+
+      <button class="nav-toggle" type="button"
+        aria-expanded="false" aria-controls="primary-nav"
+        aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span class="sr-only">Menu</span>
+      </button>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+        <ul>
+          {% for nav in header_navs %}
+          <li><a href="{{ nav.url }}">{{ nav.title }}</a></li>
+          {% empty %}
+          {% endfor %}
+        </ul>
+      </nav>
+
+    </div>
   </header>
+
   <script>
     (function () {
-      var head = document.querySelector('header');
+      var head = document.querySelector('.site-header');
+      if (!head) return;
+
       var btn = head.querySelector('.nav-toggle');
       var nav = head.querySelector('.primary-nav');
+      if (!btn || !nav) return;
+
       function close() {
         head.classList.remove('nav-open');
         btn.setAttribute('aria-expanded', 'false');
       }
+
       btn.addEventListener('click', function () {
         var open = head.classList.toggle('nav-open');
         btn.setAttribute('aria-expanded', open ? 'true' : 'false');
       });
+
       nav.addEventListener('click', function (e) {
-        if (e.target.tagName === 'A') close();
+        if (e.target.closest('a')) close();
       });
+
       document.addEventListener('keydown', function (e) {
         if (e.key === 'Escape') close();
       });
+
       window.addEventListener('resize', function () {
         if (window.innerWidth >= 768) close();
       });
     })();
   </script>
 
+  <!-- MAIN CONTENT -->
   <main>
     {% block content %}{% endblock %}
   </main>
-  <footer class="border-t border-gray-200">
-    <div
-      class="max-w-5xl mx-auto px-4 sm:px-6 py-12 sm:py-16 flex flex-col md:flex-row md:justify-between gap-8 md:gap-6" data-reveal>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-12 sm:py-16 flex flex-col md:flex-row md:justify-between gap-8 md:gap-6" data-reveal>
+
       <div class="min-w-0">
-        <h2 class="text-[24px] tracking-[0.3em] text-gray-600">GET IN TOUCH</h2>
+        <h2 class="footer-heading">GET IN TOUCH</h2>
+
         {% if profile %}
-        <a href="mailto:{{ profile.email }}" class="mt-3 inline-block text-base sm:text-xl font-light break-all">
+        <a href="mailto:{{ profile.email }}"
+          class="mt-4 inline-block text-base sm:text-lg font-light break-all">
           {{ profile.email }}
         </a>
+
         {% if profile.whatsapp %}
-        <a href="{{ profile.whatsapp_link }}" rel="noopener" target="_blank"
-          class="mt-3 block text-[11px] tracking-[0.2em] text-gray-500 link-underline">
+        <a href="{{ profile.whatsapp_link }}"
+          rel="noopener" target="_blank"
+          class="mt-3 block text-[11px] tracking-[0.2em] link-underline">
           WHATSAPP {{ profile.whatsapp }}
         </a>
         {% endif %}
+
         {% else %}
         <p class="mt-3 text-sm text-gray-400">Add your profile in /admin/</p>
         {% endif %}
       </div>
-     
-<div class="text-xs text-gray-500 md:text-right space-y-2">
-    <p>{{ profile.location|default:"Lahore, Pakistan" }}</p>
 
-    <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-4 gap-y-3 md:justify-end">
-        {% if profile and profile.github %}
-        <a href="{{ profile.github }}" rel="noopener" target="_blank" class="underline">GitHub</a>
-        {% endif %}
-        {% if profile and profile.linkedin %}
-        <a href="{{ profile.linkedin }}" rel="noopener" target="_blank" class="underline">LinkedIn</a>
-        {% endif %}
-        {% if profile and profile.facebook %}
-        <a href="{{ profile.facebook }}" rel="noopener" target="_blank" class="underline">Facebook</a>
-        {% endif %}
-        {% if profile and profile.youtube %}
-        <a href="{{ profile.youtube }}" rel="noopener" target="_blank" class="underline">YouTube</a>
-        {% endif %}
-        {% if profile and profile.instagram %}
-        <a href="{{ profile.instagram }}" rel="noopener" target="_blank" class="underline">Instagram</a>
-        {% endif %}
-        {% if profile and profile.pinterest %}
-        <a href="{{ profile.pinterest }}" rel="noopener" target="_blank" class="underline">Pinterest</a>
-        {% endif %}
-        {% if profile and profile.twitter %}
-        <a href="{{ profile.twitter }}" rel="noopener" target="_blank" class="underline">Twitter</a>
-        {% endif %}
-    </div>
+      <div class="text-xs text-gray-400 md:text-right space-y-3">
 
-    <p class="text-center md:text-right">
-    © {% now "Y" %} {{ profile.name|default:"Portfolio" }}
-</p>
+        <p>{{ profile.location|default:"Lahore, Pakistan" }}</p>
 
-<p class="tracking-[0.2em] text-center md:text-right">
-    VISITORS {{ hit_count }}
-</p>
-</div>
+        <div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-x-4 gap-y-3 md:justify-end">
 
+          {% if profile and profile.github %}
+          <a href="{{ profile.github }}" rel="noopener" target="_blank">GitHub</a>
+          {% endif %}
+
+          {% if profile and profile.linkedin %}
+          <a href="{{ profile.linkedin }}" rel="noopener" target="_blank">LinkedIn</a>
+          {% endif %}
+
+          {% if profile and profile.facebook %}
+          <a href="{{ profile.facebook }}" rel="noopener" target="_blank">Facebook</a>
+          {% endif %}
+
+          {% if profile and profile.youtube %}
+          <a href="{{ profile.youtube }}" rel="noopener" target="_blank">YouTube</a>
+          {% endif %}
+
+          {% if profile and profile.instagram %}
+          <a href="{{ profile.instagram }}" rel="noopener" target="_blank">Instagram</a>
+          {% endif %}
+
+          {% if profile and profile.pinterest %}
+          <a href="{{ profile.pinterest }}" rel="noopener" target="_blank">Pinterest</a>
+          {% endif %}
+
+          {% if profile and profile.twitter %}
+          <a href="{{ profile.twitter }}" rel="noopener" target="_blank">Twitter</a>
+          {% endif %}
+
+        </div>
+
+        <p class="text-center md:text-right">
+          © {% now "Y" %} {{ profile.name|default:"Portfolio" }}
+        </p>
+
+        <p class="tracking-[0.2em] text-center md:text-right">
+          VISITORS {{ hit_count }}
+        </p>
+
+      </div>
     </div>
   </footer>
 
-  <button type="button" id="back-to-top" aria-label="Back to top" title="Back to top"
-    class="fixed z-40 bottom-5 right-5 sm:bottom-8 sm:right-8 w-11 h-11 rounded-full border border-gray-300 bg-white/90 text-gray-900 shadow-sm flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300 hover:bg-gray-900 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-gray-900">
-    <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" class="w-4 h-4">
-      <path d="M12 19V5M5 12l7-7 7 7" stroke-linecap="round" stroke-linejoin="round" />
+  <!-- BACK TO TOP -->
+  <button type="button" id="back-to-top"
+    aria-label="Back to top" title="Back to top"
+    class="fixed z-40 bottom-5 right-5 sm:bottom-8 sm:right-8 w-11 h-11 rounded-full border shadow-sm flex items-center justify-center opacity-0 pointer-events-none transition-opacity duration-300">
+
+    <svg aria-hidden="true" viewBox="0 0 24 24"
+      fill="none" stroke="currentColor" stroke-width="1.5"
+      class="w-4 h-4">
+      <path d="M12 19V5M5 12l7-7 7 7"
+        stroke-linecap="round" stroke-linejoin="round"/>
     </svg>
   </button>
 
@@ -369,40 +618,61 @@ h2#work-title {
     (function () {
       var btn = document.getElementById('back-to-top');
       if (!btn) return;
+
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       function toggle() {
         var show = window.scrollY > 400;
         btn.classList.toggle('opacity-0', !show);
         btn.classList.toggle('pointer-events-none', !show);
       }
+
       window.addEventListener('scroll', toggle, { passive: true });
       toggle();
+
       btn.addEventListener('click', function () {
-        window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+        window.scrollTo({
+          top: 0,
+          behavior: reduce ? 'auto' : 'smooth'
+        });
       });
     })();
   </script>
 
+  <!-- SCROLL REVEAL -->
   <script>
     (function () {
       document.querySelectorAll('.post-body > p, .project-body > p').forEach(function (p) {
         p.setAttribute('data-reveal', '');
       });
+
       var els = document.querySelectorAll('[data-reveal]');
       if (!els.length) return;
+
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
       if (reduce || !('IntersectionObserver' in window)) {
-        els.forEach(function (el) { el.classList.add('is-visible'); });
+        els.forEach(function (el) {
+          el.classList.add('is-visible');
+        });
         return;
       }
-      document.querySelectorAll('[data-reveal]').forEach(function (el) {
+
+      els.forEach(function (el) {
         if (el.style.getPropertyValue('--d')) return;
-        var i = 0, s = el;
+
+        var i = 0;
+        var s = el;
+
         while ((s = s.previousElementSibling)) {
           if (s.hasAttribute('data-reveal')) i++;
         }
-        if (i) el.style.setProperty('--d', Math.min(i, 8) * 70 + 'ms');
+
+        if (i) {
+          el.style.setProperty('--d', Math.min(i, 8) * 70 + 'ms');
+        }
       });
+
       var io = new IntersectionObserver(function (entries) {
         entries.forEach(function (entry) {
           if (entry.isIntersecting) {
@@ -410,22 +680,34 @@ h2#work-title {
             io.unobserve(entry.target);
           }
         });
-      }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-      els.forEach(function (el) { io.observe(el); });
+      }, {
+        threshold: 0.12,
+        rootMargin: '0px 0px -40px 0px'
+      });
+
+      els.forEach(function (el) {
+        io.observe(el);
+      });
     })();
   </script>
-<script>
-(function () {
-  var loader = document.getElementById('site-preloader');
-  if (!loader) return;
-  function hideLoader() {
-    loader.classList.add('hide-preloader');
-  }
-  window.addEventListener('load', function () {
-    setTimeout(hideLoader, 5000);
-  }, { once: true });
-})();
-</script>
-</body>
 
+  <!-- PRELOADER SCRIPT -->
+  <script>
+    (function () {
+      var loader = document.getElementById('site-preloader');
+      if (!loader) return;
+
+      function hideLoader() {
+        loader.classList.add('hide-preloader');
+      }
+
+      window.addEventListener('load', function () {
+        window.setTimeout(hideLoader, 1500);
+      }, { once: true });
+
+      window.setTimeout(hideLoader, 8000);
+    })();
+  </script>
+
+</body>
 </html>
