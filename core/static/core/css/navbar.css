@@ -23,14 +23,15 @@
 }
 
 .logo {
-    width: 100%;
     display: flex;
+    width: 100%;
     justify-content: center;
     align-items: center;
-    text-aligin:center;
 }
 
 .logo img {
+    display: block;
+    width: 180px;
     height: auto;
     object-fit: contain;
 }
