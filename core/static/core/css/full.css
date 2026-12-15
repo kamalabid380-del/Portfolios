@@ -1274,3 +1274,187 @@ section[aria-labelledby="contact-title"] [role="status"] {
 a.mt-2.block.underline {
     padding: 0 20px;
 }
+
+/* =========================================
+   BLOG PAGE — PREMIUM DESIGN
+========================================= */
+
+section[aria-labelledby="blog-title"] {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 90px 24px 110px;
+}
+
+/* Blog heading */
+#blog-title {
+    font-size: clamp(42px, 5vw, 65px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -2px;
+    background: linear-gradient(100deg, #fff, #a78bfa 65%, #60a5fa);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+#blog-title + p {
+    max-width: 650px;
+    margin-top: 18px;
+    color: #a1a1aa;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* Blog grid */
+section[aria-labelledby="blog-title"] > div {
+    margin-top: 55px;
+    gap: 28px;
+}
+
+/* Blog cards */
+section[aria-labelledby="blog-title"] article {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: 18px;
+    overflow: hidden;
+    background: rgba(255, 255, 255, .035);
+    border: 1px solid rgba(167, 139, 250, .16);
+    border-radius: 16px;
+    transition: transform .35s ease,
+                border-color .35s ease,
+                box-shadow .35s ease;
+}
+
+section[aria-labelledby="blog-title"] article:hover {
+    transform: translateY(-7px);
+    border-color: rgba(167, 139, 250, .55);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, .25);
+}
+
+/* Date */
+section[aria-labelledby="blog-title"] article > p:first-child {
+    color: #a78bfa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* Post title */
+section[aria-labelledby="blog-title"] article h2 {
+    margin-top: 12px;
+    margin-bottom: 4px;
+    color: #fff;
+    font-size: 21px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+section[aria-labelledby="blog-title"] article h2 a {
+    color: #fff;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+section[aria-labelledby="blog-title"] article h2 a:hover {
+    color: #a78bfa;
+}
+
+/* Post image */
+section[aria-labelledby="blog-title"] article .zoom-box {
+    display: block;
+    margin-top: 18px;
+    overflow: hidden;
+    border-radius: 11px;
+    background: #151a2d;
+}
+
+section[aria-labelledby="blog-title"] article .zoom-box img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+section[aria-labelledby="blog-title"] article:hover .zoom-box img {
+    transform: scale(1.06);
+}
+
+/* Post excerpt */
+section[aria-labelledby="blog-title"] article > p:not(:first-child) {
+    margin-top: 15px;
+    color: #9ca3af;
+    font-size: 14px;
+    line-height: 1.8;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Read more */
+section[aria-labelledby="blog-title"] article > a:last-child {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    margin-top: auto;
+    padding-top: 22px;
+    color: #c4b5fd;
+    border-color: rgba(167, 139, 250, .45);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    text-decoration: none;
+    transition: color .3s ease, gap .3s ease;
+}
+
+section[aria-labelledby="blog-title"] article > a:last-child:hover {
+    color: #60a5fa;
+    gap: 15px;
+}
+
+/* Empty posts message */
+section[aria-labelledby="blog-title"] .border-dashed {
+    padding: 65px 20px;
+    background: rgba(255, 255, 255, .025);
+    border: 1px dashed rgba(167, 139, 250, .3);
+    border-radius: 15px;
+    color: #a1a1aa;
+}
+
+section[aria-labelledby="blog-title"] .border-dashed a {
+    color: #c4b5fd;
+}
+
+/* Tablet and mobile */
+@media (max-width: 767px) {
+    section[aria-labelledby="blog-title"] {
+        padding: 65px 18px 75px;
+    }
+
+    section[aria-labelledby="blog-title"] > div {
+        margin-top: 35px;
+        gap: 22px;
+    }
+
+    section[aria-labelledby="blog-title"] article {
+        padding: 15px;
+    }
+
+    #blog-title {
+        letter-spacing: -1px;
+    }
+
+    section[aria-labelledby="blog-title"] article h2 {
+        font-size: 19px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    section[aria-labelledby="blog-title"] article,
+    section[aria-labelledby="blog-title"] article * {
+        transition: none !important;
+    }
+}
