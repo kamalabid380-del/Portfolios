@@ -1458,3 +1458,55 @@ section[aria-labelledby="blog-title"] .border-dashed a {
         transition: none !important;
     }
 }
+/* BLOG — SMALL PROJECT STYLE CARDS */
+
+section[aria-labelledby="blog-title"] > div {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 35px;
+}
+
+section[aria-labelledby="blog-title"] article {
+    padding: 14px;
+    min-height: 0;
+    border-radius: 13px;
+}
+
+section[aria-labelledby="blog-title"] article .zoom-box {
+    margin-top: 12px;
+}
+
+section[aria-labelledby="blog-title"] article .zoom-box img {
+    aspect-ratio: 16 / 9;
+    height: 145px;
+    object-fit: cover;
+}
+
+section[aria-labelledby="blog-title"] article h2 {
+    font-size: 17px;
+    line-height: 1.4;
+    margin-top: 10px;
+}
+
+section[aria-labelledby="blog-title"] article > p:not(:first-child) {
+    font-size: 13px;
+    line-height: 1.6;
+    -webkit-line-clamp: 2;
+}
+
+section[aria-labelledby="blog-title"] article > a:last-child {
+    padding-top: 14px;
+    font-size: 11px;
+}
+
+@media (max-width: 767px) {
+    section[aria-labelledby="blog-title"] > div {
+        grid-template-columns: repeat(1, minmax(0, 1fr));
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+    section[aria-labelledby="blog-title"] > div {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
