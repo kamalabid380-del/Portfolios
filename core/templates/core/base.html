@@ -8,12 +8,9 @@
   <meta name="theme-color" content="#080b16">
   <meta name="google-site-verification" content="H9_9WwTa6xOdgi-EMaXprSaMa6hY46X_DjUQS0MmquA">
   <title>{% block title %}{{ profile.name|default:"Portfolio" }} — Shopify Developer &amp; Social Media Marketing Expert{% endblock %}</title>
-
   <meta name="description" content="{% block description %}{{ profile.role|default:'Shopify Developer and Social Media Marketing Expert' }} based in {{ profile.location|default:'Lahore' }}. Shopify stores and social media marketing.{% endblock %}">
   <meta name="robots" content="index, follow, max-image-preview:large">
-
   <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
-
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
   <meta property="og:site_name" content="{{ profile.name|default:'Portfolio' }}">
   <meta property="og:title" content="{% block og_title %}{{ profile.name|default:'Portfolio' }} — Shopify Developer &amp; Social Media Marketing Expert{% endblock %}">
@@ -30,8 +27,7 @@
 
   <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
   <link rel="apple-touch-icon" href="{% static 'img/favicon-180.png' %}">>
-<link rel="stylesheet" href="{% static 'core/css/full' %}">
-  <script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="{% static 'core/css/full.css' %}">
   <link rel="stylesheet" href="{% static 'css/navbar.css' %}">
   <script>document.documentElement.className += ' js';</script>
   {% block head %}{% endblock %}
