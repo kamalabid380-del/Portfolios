@@ -1271,3 +1271,6 @@ section[aria-labelledby="contact-title"] [role="status"] {
         transition: none !important;
     }
 }
+a.mt-2.block.underline {
+    padding: 0 20px;
+}
