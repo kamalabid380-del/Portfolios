@@ -1599,3 +1599,8 @@ section[aria-labelledby="work-title"] article a {
         height: 190px;
     }
 }
+section.max-w-md.mx-auto.px-6.py-20 {
+    width: 26.5%;
+    margin: auto;
+    position: relative;
+   
