@@ -13,19 +13,19 @@
 
 .header-inner {
     max-width: 1200px;
-    min-height: 82px;
     margin: 0 auto;
-    padding: 12px 24px;
+    padding: 20px 24px;
     display: flex;
+    flex-direction: column;
     align-items: center;
-    justify-content: space-between;
-    gap: 24px;
+    justify-content: center;
+    gap: 18px;
 }
 
 .logo {
-    display: inline-flex;
+    display: flex;
+    justify-content: center;
     align-items: center;
-    flex-shrink: 0;
 }
 
 .logo img {
@@ -33,6 +33,17 @@
     width: 180px;
     height: auto;
     object-fit: contain;
+}
+
+.primary-nav ul {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
 }
 
 /* DESKTOP MENU */
