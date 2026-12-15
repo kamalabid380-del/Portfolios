@@ -2,7 +2,6 @@
 /* =================================
    NAVBAR - MAIN HEADER
 ================================= */
-
 .site-header {
     position: sticky;
     top: 0;
@@ -13,9 +12,7 @@
     -webkit-backdrop-filter: blur(16px);
     border-bottom: 1px solid rgba(148, 163, 184, 0.16);
 }
-
 /* HEADER CONTAINER */
-
 .header-inner {
     position: relative;
     max-width: 1200px;
@@ -47,11 +44,9 @@
 }
 
 /* DESKTOP NAVIGATION */
-
 .primary-nav {
     width: 100%;
 }
-
 .primary-nav ul {
     display: flex;
     align-items: center;
@@ -62,15 +57,13 @@
     padding: 0;
     margin: 0;
 }
-
 .primary-nav li {
     margin: 0;
     padding: 0;
 }
-
 .primary-nav a {
     display: inline-block;
-    color: #ffffff;
+    color: #fff !important;
     text-decoration: none;
     font-size: 13px;
     font-weight: 500;
