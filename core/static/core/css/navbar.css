@@ -3,6 +3,8 @@
    ABID KAMAL — NAVBAR
 ================================= */
 
+/* MAIN HEADER */
+
 .site-header {
     position: sticky;
     top: 0;
@@ -14,6 +16,8 @@
     border-bottom: 1px solid rgba(148, 163, 184, .16);
 }
 
+/* HEADER CONTAINER */
+
 .header-inner {
     position: relative;
     max-width: 1200px;
@@ -22,6 +26,7 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    justify-content: center;
     gap: 15px;
 }
 
@@ -32,6 +37,7 @@
     width: 100%;
     align-items: center;
     justify-content: center;
+    text-decoration: none;
 }
 
 .logo img {
@@ -42,7 +48,7 @@
     object-fit: contain;
 }
 
-/* NAVIGATION */
+/* DESKTOP NAVIGATION */
 
 .primary-nav {
     display: block;
@@ -82,7 +88,7 @@
     color: #a78bfa;
 }
 
-/* AUTHENTICATION */
+/* AUTHENTICATION NAVIGATION */
 
 .primary-nav form {
     margin: 0;
@@ -91,7 +97,7 @@
 
 .auth-nav-link {
     background: transparent;
-    border: 0;
+    border: none;
     padding: 0;
     cursor: pointer;
     font-family: inherit;
@@ -103,7 +109,7 @@
     font-weight: 600;
 }
 
-/* MOBILE TOGGLE */
+/* MOBILE MENU BUTTON */
 
 .nav-toggle {
     display: none;
@@ -137,9 +143,10 @@
     outline-offset: 4px;
 }
 
-/* MOBILE */
+/* MOBILE RESPONSIVE */
 
 @media (max-width: 767px) {
+
     .header-inner {
         padding: 14px 18px;
         gap: 12px;
@@ -182,7 +189,7 @@
     }
 
     .primary-nav li:last-child {
-        border-bottom: 0;
+        border-bottom: none;
     }
 
     .primary-nav a,
@@ -201,6 +208,7 @@
 /* SMALL MOBILE */
 
 @media (max-width: 380px) {
+
     .logo img {
         width: 125px;
     }
@@ -211,148 +219,13 @@
     }
 }
 
+/* REDUCED MOTION */
+
 @media (prefers-reduced-motion: reduce) {
+
     .site-header *,
     .site-header *::before,
     .site-header *::after {
         transition: none !important;
     }
 }
-
-/* =================================
-   LOGIN & REGISTER AUTH PAGES
-================================= */
-
-.auth-section {
-    min-height: 75vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 80px 20px;
-}
-
-.auth-card {
-    width: 100%;
-    max-width: 460px;
-    padding: 42px 36px;
-    background: linear-gradient(
-        145deg,
-        rgba(17, 24, 43, .98),
-        rgba(12, 16, 32, .98)
-    );
-    border: 1px solid rgba(167, 139, 250, .2);
-    border-radius: 20px;
-    box-shadow: 0 25px 70px rgba(0, 0, 0, .35);
-}
-
-.auth-card h1 {
-    color: #fff;
-    font-size: 34px;
-    font-weight: 800;
-    margin-bottom: 10px;
-    text-align: center;
-}
-
-.auth-card .auth-subtitle {
-    color: #9ca3af;
-    text-align: center;
-    margin-bottom: 30px;
-    font-size: 14px;
-}
-
-.auth-card form p {
-    margin-bottom: 20px;
-}
-
-.auth-card label {
-    display: block;
-    color: #d1d5db;
-    font-size: 13px;
-    margin-bottom: 8px;
-}
-
-.auth-card input {
-    width: 100%;
-    padding: 13px 15px;
-    color: #fff;
-    background: #080d1c;
-    border: 1px solid rgba(148, 163, 184, .25);
-    border-radius: 9px;
-    outline: none;
-    transition: border-color .3s, box-shadow .3s;
-}
-
-.auth-card input:focus {
-    border-color: #a78bfa;
-    box-shadow: 0 0 0 3px rgba(167, 139, 250, .12);
-}
-
-.auth-card button[type="submit"] {
-    width: 100%;
-    padding: 14px;
-    margin-top: 10px;
-    color: #fff;
-    background: linear-gradient(90deg, #7c3aed, #3b82f6);
-    border: none;
-    border-radius: 9px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    cursor: pointer;
-    transition: transform .3s, box-shadow .3s;
-}
-
-.auth-card button[type="submit"]:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(124, 58, 237, .3);
-}
-
-.auth-card a {
-    color: #a78bfa;
-    text-decoration: none;
-}
-
-.auth-card a:hover {
-    color: #60a5fa;
-}
-
-.auth-card .auth-footer {
-    color: #9ca3af;
-    text-align: center;
-    margin-top: 25px;
-    font-size: 14px;
-}
-
-.auth-card ul.errorlist {
-    color: #f87171;
-    font-size: 12px;
-    list-style: none;
-    padding: 0;
-    margin: 6px 0;
-}
-
-.auth-card .helptext {
-    display: block;
-    color: #9ca3af;
-    font-size: 11px;
-    margin-top: 7px;
-    line-height: 1.6;
-}
-
-.auth-card .errornote {
-    color: #f87171;
-}
-
-@media (max-width: 480px) {
-    .auth-section {
-        padding: 50px 16px;
-    }
-
-    .auth-card {
-        padding: 32px 22px;
-    }
-
-    .auth-card h1 {
-        font-size: 28px;
-    }
-}
-
