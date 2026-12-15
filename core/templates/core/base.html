@@ -1,4 +1,3 @@
-
 {% load static %}
 <!DOCTYPE html>
 <html lang="en">
@@ -7,28 +6,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080b16">
   <meta name="google-site-verification" content="H9_9WwTa6xOdgi-EMaXprSaMa6hY46X_DjUQS0MmquA">
-  <title>{% block title %}{{ profile.name|default:"Portfolio" }} — Shopify Developer &amp; Social Media Marketing Expert{% endblock %}</title>
-  <meta name="description" content="{% block description %}{{ profile.role|default:'Shopify Developer and Social Media Marketing Expert' }} based in {{ profile.location|default:'Lahore' }}. Shopify stores and social media marketing.{% endblock %}">
+
+  <title>{% block title %}{{ profile.name|default:"Portfolio" }} — Social Media Marketing Expert &amp; 3D Logo Designer{% endblock %}</title>
+
+  <meta name="description" content="{% block description %}{{ profile.role|default:'Social Media Marketing Expert and 3D Logo Designer' }} based in {{ profile.location|default:'Lahore, Pakistan' }}. Helping businesses grow their online presence and build strong brand identities.{% endblock %}">
+
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
+
   <meta property="og:type" content="{% block og_type %}website{% endblock %}">
   <meta property="og:site_name" content="{{ profile.name|default:'Portfolio' }}">
-  <meta property="og:title" content="{% block og_title %}{{ profile.name|default:'Portfolio' }} — Shopify Developer &amp; Social Media Marketing Expert{% endblock %}">
-  <meta property="og:description" content="{% block og_description %}Shopify development and social media marketing for businesses that want to grow online.{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}{{ profile.name|default:'Portfolio' }} — Social Media Marketing Expert &amp; 3D Logo Designer{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}Social media marketing and premium 3D logo design to help businesses build a strong online identity.{% endblock %}">
   <meta property="og:url" content="{{ request.scheme }}://{{ request.get_host }}{{ request.path }}">
 
   {% block og_image %}
   <meta property="og:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/abid-kamal-logo.jpg' %}">
   {% endblock %}
 
-  <meta property="og:image:alt" content="{{ profile.name|default:'Abid Kamal' }} — Shopify Developer and Social Media Marketing Expert">
+  <meta property="og:image:alt" content="{{ profile.name|default:'Abid Kamal' }} — Social Media Marketing Expert and 3D Logo Designer">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="{{ request.scheme }}://{{ request.get_host }}{% static 'img/abid-kamal-logo.jpg' %}">
 
   <link rel="icon" type="image/svg+xml" href="{% static 'img/favicon.svg' %}">
-  <link rel="apple-touch-icon" href="{% static 'img/favicon-180.png' %}">>
-<link rel="stylesheet" href="{% static 'core/css/full.css' %}">
-<link rel="stylesheet" href="{% static 'core/css/navbar.css' %}">
+  <link rel="apple-touch-icon" href="{% static 'img/favicon-180.png' %}">
+
+  <link rel="stylesheet" href="{% static 'core/css/full.css' %}">
+  <link rel="stylesheet" href="{% static 'core/css/navbar.css' %}">
+
   <script>document.documentElement.className += ' js';</script>
   {% block head %}{% endblock %}
 </head>
