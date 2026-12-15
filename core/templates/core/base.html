@@ -65,14 +65,32 @@
         <span class="sr-only">Menu</span>
       </button>
 
-      <nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
-        <ul>
-          {% for nav in header_navs %}
-          <li><a href="{{ nav.url }}">{{ nav.title }}</a></li>
-          {% empty %}
-          {% endfor %}
-        </ul>
-      </nav>
+<nav id="primary-nav" class="primary-nav" aria-label="Main navigation">
+    <ul>
+      {% for nav in header_navs %}
+      <li><a href="{{ nav.url }}">{{ nav.title }}</a></li>
+      {% endfor %}
+
+      {% if user.is_authenticated %}
+        <li class="user-nav-item">
+          <span>Hi, {{ user.username }}</span>
+        </li>
+        <li>
+          <form method="post" action="{% url 'user_logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="auth-nav-link">Logout</button>
+          </form>
+        </li>
+      {% else %}
+        <li>
+          <a href="{% url 'login' %}">Login</a>
+        </li>
+        <li>
+          <a href="{% url 'register' %}">Register</a>
+        </li>
+      {% endif %}
+    </ul>
+</nav>
 
     </div>
   </header>
