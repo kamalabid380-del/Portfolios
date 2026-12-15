@@ -115,3 +115,38 @@ def ahrefs_verify(request):
 def admin_logout(request):
     auth_logout(request)
     return redirect('/admin/')
+# USER REGISTRATION
+def register(request):
+    if request.user.is_authenticated:
+        return redirect('home')
+
+    form = UserCreationForm(request.POST or None)
+
+    if request.method == 'POST' and form.is_valid():
+        user = form.save()
+        auth_login(request, user)
+        return redirect('home')
+
+    return render(request, 'core/register.html', {'form': form})
+
+
+# USER LOGIN
+def user_login(request):
+    if request.user.is_authenticated:
+        return redirect('home')
+
+    form = AuthenticationForm(request, data=request.POST or None)
+
+    if request.method == 'POST' and form.is_valid():
+        auth_login(request, form.get_user())
+        return redirect('home')
+
+    return render(request, 'core/login.html', {'form': form})
+
+
+# USER LOGOUT
+def user_logout(request):
+    if request.method == 'POST':
+        auth_logout(request)
+
+    return redirect('home')
