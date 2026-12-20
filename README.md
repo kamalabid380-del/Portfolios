@@ -1,7 +1,6 @@
 # Portfolios
 
-Portfolio of Abid Kamal Khan — Shopify stores, web development and SEO case studies.
-
+Portfolio of Abid Kamal Khan — Social Media Marketing ! 3D logo Designs
 **Live site: https://portfolios-tan-beta.vercel.app/**
 
 Django site (Python, Django, SQLite, Tailwind) deployed on Vercel.
