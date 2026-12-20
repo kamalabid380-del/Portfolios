@@ -1602,5 +1602,9 @@ section[aria-labelledby="work-title"] article a {
 section.max-w-md.mx-auto.px-6.py-20 {
     width: 26.5%;
     margin: auto;
-    position: relative;
+    position: relative
+}
+article.max-w-3xl.mx-auto.px-4.sm\:px-6.pt-12.sm\:pt-20.pb-20.sm\:pb-24 {
+    width: 50%;
+}
    
