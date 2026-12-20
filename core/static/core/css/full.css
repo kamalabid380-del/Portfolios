@@ -1604,7 +1604,22 @@ section.max-w-md.mx-auto.px-6.py-20 {
     margin: auto;
     position: relative
 }
-article.max-w-3xl.mx-auto.px-4.sm\:px-6.pt-12.sm\:pt-20.pb-20.sm\:pb-24 {
-    width: 50%;
+/* BLOG DETAIL PAGE */
+main > article {
+    width: 100%;
+    max-width: 768px;
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
 }
-   
+
+main > article .post-body {
+    width: 100%;
+    max-width: 100%;
+    overflow-wrap: break-word;
+}
+
+main > article .post-body img {
+    max-width: 100%;
+    height: auto;
+}
