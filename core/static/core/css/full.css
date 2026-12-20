@@ -1623,3 +1623,11 @@ main > article .post-body img {
     max-width: 100%;
     height: auto;
 }
+/* BLOG DETAIL WIDTH TEST */
+main > article.max-w-3xl {
+    max-width: 768px !important;
+    width: calc(100% - 32px) !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    box-sizing: border-box !important;
+}
