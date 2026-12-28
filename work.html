@@ -1,4 +1,0 @@
-{% extends "base.html" %}{% block title %}Work | Abid Kamal{% endblock %}{% block content %}<section class="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-20 sm:pb-24"><h1 class="text-3xl sm:text-4xl md:text-5xl font-light" data-reveal>Work</h1><p class="mt-4 text-gray-500">Social media marketing and 3D logo design.</p>
-<div class="mt-6 flex flex-wrap gap-3 text-xs"><a class="border px-3 py-1" href="/work/">All</a>{% for s in skills %}<a class="border px-3 py-1" href="/work/?skill={{ s | urlencode }}">{{ s }}</a>{% endfor %}</div>
-<div class="mt-10 grid gap-8 md:grid-cols-2">{% for project in projects %}{% include "card.html" %}{% endfor %}</div>
-{% if not projects.length %}<p class="mt-8 text-gray-400">Samples for {{ skill }} are not online yet. Contact me to see examples.</p>{% endif %}</section>{% endblock %}
